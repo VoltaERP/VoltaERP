@@ -34,4 +34,12 @@ const MovimientoStock = db.define('MovimientoStock', {
     }
 });
 
+// Los movimientos solo se insertan. Para corregir uno, se registra otro movimiento inverso.
+const impedirCambios = () => {
+    throw new Error('Los movimientos de stock no se pueden editar ni borrar');
+};
+for (const hook of ['beforeUpdate', 'beforeBulkUpdate', 'beforeUpsert', 'beforeDestroy', 'beforeBulkDestroy']) {
+    MovimientoStock.addHook(hook, impedirCambios);
+}
+
 export default MovimientoStock;

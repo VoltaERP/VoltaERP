@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "db:seed": "node src/seeders/seed.js"
+    "db:seed": "node src/seeders/seed.js",
+    "test": "node --test"
   },
   "author": "",
   "license": "ISC",
