@@ -19,10 +19,10 @@ Producto.belongsTo(Categoria, { foreignKey: 'categoriaId', as: 'categoria' });
 TipoIva.hasMany(Producto, { foreignKey: 'tipoIvaId', as: 'productos' });
 Producto.belongsTo(TipoIva, { foreignKey: 'tipoIvaId', as: 'tipoIva' });
 
-Producto.hasMany(MovimientoStock, { foreignKey: 'productoId', as: 'movimientos' });
+Producto.hasMany(MovimientoStock, { foreignKey: 'productoId', as: 'movimientos', onDelete: 'RESTRICT' });
 MovimientoStock.belongsTo(Producto, { foreignKey: 'productoId', as: 'producto' });
 
-Usuario.hasMany(MovimientoStock, { foreignKey: 'usuarioId', as: 'movimientosStock' });
+Usuario.hasMany(MovimientoStock, { foreignKey: 'usuarioId', as: 'movimientosStock', onDelete: 'RESTRICT' });
 MovimientoStock.belongsTo(Usuario, { foreignKey: 'usuarioId', as: 'usuario' });
 
 Tercero.hasMany(Factura, { foreignKey: 'clienteId', as: 'facturas' });
